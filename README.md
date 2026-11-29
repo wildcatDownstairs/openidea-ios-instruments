@@ -62,7 +62,7 @@ _Install Plugin from Package File…_.
 
 ```
 plugin.toml        manifest
-icon.svg           plugin icon
+icon.svg           plugin icon (icon_dark.svg for dark themes)
 src/
   lib.rs           commands, terminal session, status bar item, notification
   xctrace.rs       parsing xctrace / simctl output, building the xctrace command (with its tests)

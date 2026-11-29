@@ -60,7 +60,7 @@ Settings › Plugins › Available 里搜索 iOS Instruments 安装；或从
 
 ```
 plugin.toml        清单
-icon.svg           插件图标
+icon.svg           插件图标（深色主题用 icon_dark.svg）
 src/
   lib.rs           命令、终端会话、状态栏项、通知
   xctrace.rs       解析 xctrace / simctl 的输出，拼 xctrace 命令（含测试）
