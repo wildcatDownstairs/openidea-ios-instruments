@@ -1,0 +1,46 @@
+id = "wildcatdownstairs.ios-instruments"
+name = "iOS Instruments"
+version = "0.1.0"
+description = "Record Instruments traces of iOS Simulator apps from the IDE and open them in Instruments (macOS). / 在 IDE 里给 iOS 模拟器上的 App 录 Instruments trace，录完在 Instruments 里打开（macOS）。"
+authors = ["wildcatDownstairs"]
+homepage = "https://github.com/wildcatDownstairs/openidea-ios-instruments"
+license = "MIT"
+change-notes = "0.1.0 — First release: pick a template, a booted simulator and an app to launch, a process to attach or all processes; stop with Ctrl-C semantics; open or reveal the trace. / 首个版本：选模板、已启动的模拟器和要启动的 App、要附加的进程或全部进程；按 Ctrl-C 的方式停止；打开或在访达中显示 trace。"
+categories = ["tools"]
+icon = "icon.svg"
+engines.openidea = "^1.4"
+wasm = "dist/plugin.wasm"
+activation = ["on-event:terminal-exited"]
+
+[capabilities]
+required = ["project.read", "storage", "process:xcrun", "process:open"]
+
+[[contributes.commands]]
+id = "record"
+title = "Instruments: Record Trace…"
+category = "Instruments"
+
+[[contributes.commands]]
+id = "stop"
+title = "Instruments: Stop Recording"
+category = "Instruments"
+
+[[contributes.commands]]
+id = "open-trace"
+title = "Instruments: Open Trace"
+category = "Instruments"
+when = "false"
+
+[[contributes.commands]]
+id = "reveal-trace"
+title = "Instruments: Reveal Trace"
+category = "Instruments"
+when = "false"
+
+[[contributes.menus]]
+menu = "tools"
+command = "record"
+
+[[contributes.menus]]
+menu = "tools"
+command = "stop"
