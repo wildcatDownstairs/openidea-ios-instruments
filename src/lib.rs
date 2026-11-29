@@ -28,7 +28,11 @@ pub struct Main;
 impl Plugin for Main {
     fn run_command(&mut self, id: &str, ctx: &Invocation, arg: Option<&str>) -> Result<Option<String>, Error> {
         match id {
-            "record" => record(ctx),
+            // IDE 把 Error::Cancelled 也显示成“失败”通知；用户自己取消的就安静结束
+            "record" => match record(ctx) {
+                Err(Error::Cancelled) => Ok(None),
+                r => r,
+            },
             "stop" => stop(),
             "open-trace" => open(&["--", arg.ok_or("no trace given")?]),
             "reveal-trace" => open(&["-R", "--", arg.ok_or("no trace given")?]),
