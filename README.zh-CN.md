@@ -2,6 +2,8 @@
 
 [English](https://github.com/wildcatDownstairs/openidea-ios-instruments/blob/main/README.md) · 简体中文
 
+**入口：** _Tools › Instruments: Record Trace…_；录制时点击状态栏里的 _⏺ Recording_ 停止。
+
 在 [OpenIDEA](https://github.com/l0ng-ai/openidea) 里给 iOS 模拟器上的 App 录
 [Instruments](https://developer.apple.com/documentation/xcode/instruments) trace，录完在 Instruments 里打开。
 分析界面仍然是 Instruments；插件只负责启动和停止 `xcrun xctrace record`。只支持装了 Xcode 的 macOS。
@@ -15,7 +17,7 @@
 
   每一项都会记住，下次排在最前面。
 - 录制跑在名为 _Instruments: &lt;模板&gt;_ 的终端标签页里，xctrace 自己的输出都看得到。
-  录制期间状态栏显示 `⏺ <模板>`，点它就停止。
+  录制期间状态栏显示 `⏺ Recording: <模板>`，点它就停止。
 - _Instruments: Stop Recording_（或状态栏那一项，或在那个终端里按 Ctrl-C）给 xctrace 发 SIGINT，
   它会像在 Instruments 里点停止一样把 trace 收尾保存。
 - xctrace 退出后弹出通知，带 **Open in Instruments**（在 Instruments 中打开）和 **Reveal**（在访达中显示）。
@@ -98,7 +100,7 @@ openidea-plugin build     # → dist/plugin.wasm，然后 check
 ## 发布
 
 ```bash
-openidea-plugin build
+RUSTFLAGS="--remap-path-prefix=$HOME=~" openidea-plugin build   # wasm 里不留本机 home 路径
 ```
 
 ```bash

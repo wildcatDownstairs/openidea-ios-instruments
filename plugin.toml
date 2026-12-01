@@ -1,11 +1,11 @@
 id = "wildcatdownstairs.ios-instruments"
 name = "iOS Instruments"
-version = "0.1.0"
-description = "Record Instruments traces of iOS Simulator apps from the IDE and open them in Instruments (macOS). / 在 IDE 里给 iOS 模拟器上的 App 录 Instruments trace，录完在 Instruments 里打开（macOS）。"
+version = "0.1.1"
+description = "Tools › Instruments: Record Trace…; while recording, click the item in the status bar to stop. Record Instruments traces of iOS Simulator apps from the IDE and open them in Instruments (macOS). / 入口：Tools › Instruments: Record Trace…；录制时点击状态栏里的录制项停止。在 IDE 里给 iOS 模拟器上的 App 录 Instruments trace，录完在 Instruments 里打开（macOS）。"
 authors = ["wildcatDownstairs"]
 homepage = "https://github.com/wildcatDownstairs/openidea-ios-instruments"
 license = "MIT"
-change-notes = "0.1.0 — First release: pick a template, a booted simulator and an app to launch, a process to attach or all processes; stop with Ctrl-C semantics; open or reveal the trace. / 首个版本：选模板、已启动的模拟器和要启动的 App、要附加的进程或全部进程；按 Ctrl-C 的方式停止；打开或在访达中显示 trace。"
+change-notes = "0.1.1 — The status bar item says Recording while a trace is recorded; the description says where to start. / 录制时状态栏项写明 Recording；插件说明写明入口。\n0.1.0 — First release: pick a template, a booted simulator and an app to launch, a process to attach or all processes; stop with Ctrl-C semantics; open or reveal the trace. / 首个版本：选模板、已启动的模拟器和要启动的 App、要附加的进程或全部进程；按 Ctrl-C 的方式停止；打开或在访达中显示 trace。"
 categories = ["tools"]
 icon = "icon.svg"
 icon-dark = "icon_dark.svg"

@@ -150,7 +150,7 @@ fn record(ctx: &Invocation) -> Result<Option<String>, Error> {
     let _ = host::set_window_status_item(
         STATUS,
         &StatusItem {
-            text: format!("⏺ {template}"),
+            text: format!("⏺ Recording: {template}"),
             tooltip: Some(format!("Recording to {output} — click to stop")),
             command: Some("stop".into()),
         },

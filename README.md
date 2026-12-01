@@ -2,6 +2,9 @@
 
 English · [简体中文](https://github.com/wildcatDownstairs/openidea-ios-instruments/blob/main/README.zh-CN.md)
 
+**Where to find it:** _Tools › Instruments: Record Trace…_; while recording, click _⏺ Recording_ in the status bar
+to stop.
+
 Record [Instruments](https://developer.apple.com/documentation/xcode/instruments) traces of iOS Simulator apps
 from [OpenIDEA](https://github.com/l0ng-ai/openidea), then open them in Instruments. The analysis stays in
 Instruments; the plugin only starts and stops `xcrun xctrace record`. macOS with Xcode only.
@@ -15,7 +18,7 @@ Instruments; the plugin only starts and stops `xcrun xctrace record`. macOS with
 
   Each choice is remembered and offered first next time.
 - The recording runs in a Terminal tab named _Instruments: &lt;template&gt;_, so xctrace's own output stays visible.
-  While it runs, the status bar shows `⏺ <template>`; click it to stop.
+  While it runs, the status bar shows `⏺ Recording: <template>`; click it to stop.
 - _Instruments: Stop Recording_ (or the status bar item, or Ctrl-C in that terminal) sends xctrace SIGINT, so it
   finalizes the trace as when you stop it in Instruments.
 - When xctrace exits, a notification offers **Open in Instruments** and **Reveal** (in Finder).
@@ -101,7 +104,7 @@ openidea-plugin build     # → dist/plugin.wasm, then check
 ## Release
 
 ```bash
-openidea-plugin build
+RUSTFLAGS="--remap-path-prefix=$HOME=~" openidea-plugin build   # keeps home paths out of the wasm
 ```
 
 ```bash
